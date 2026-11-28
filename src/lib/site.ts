@@ -53,3 +53,6 @@ export const PARTNER_APPS: readonly { name: "Glovo" | "Wolt"; url: string | null
   { name: "Glovo", url: null },
   { name: "Wolt", url: null },
 ];
+
+/** "Put Burgerash on your phone" page (install as an app, iPhone + Android steps). */
+export const APP_INSTALL_PATH = "/aplicatie";
