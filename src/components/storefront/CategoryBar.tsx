@@ -46,7 +46,7 @@ export default function CategoryBar() {
       ref={barRef}
       id={CATEGORY_BAR_ID}
       aria-label="Categorii meniu"
-      style={{ top: HEADER_HEIGHT }}
+      style={{ top: `calc(${HEADER_HEIGHT}px + var(--safe-top))` }}
       className="sticky z-30 bg-sand border-b-2 border-charcoal px-4 py-3 shadow-sm overflow-x-auto overscroll-x-contain snap-x snap-proximity"
     >
       <div className="w-max mx-auto flex gap-3">

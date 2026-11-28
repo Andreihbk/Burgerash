@@ -13,6 +13,7 @@ import AddedToast from "@/components/storefront/AddedToast";
 import MobileCartBar from "@/components/storefront/MobileCartBar";
 import BottomNav from "@/components/storefront/BottomNav";
 import InstallAppBanner from "@/components/storefront/InstallAppBanner";
+import AppLaunch from "@/components/storefront/AppLaunch";
 import CustomizeModalHost from "@/components/storefront/CustomizeModalHost";
 import CartDrawerHost from "@/components/storefront/CartDrawerHost";
 import { MENU_TOP_ID } from "@/components/storefront/layout";
@@ -58,6 +59,7 @@ export default function Home() {
         <AddedToast />
         <MobileCartBar />
         <BottomNav />
+        <AppLaunch />
         <CartDrawerHost />
       </div>
     </>
