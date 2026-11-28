@@ -55,10 +55,12 @@ export const metadata: Metadata = {
     type: "website",
   },
   twitter: { card: "summary_large_image" },
+  // iPhone "Add to Home Screen": open full screen like an app, named Burgerash (icon: src/app/apple-icon.png).
+  appleWebApp: { capable: true, title: SITE_NAME, statusBarStyle: "default" },
 };
 
 export const viewport: Viewport = {
-  themeColor: "#332420",
+  themeColor: "#790D20",
 };
 
 export default function RootLayout({
