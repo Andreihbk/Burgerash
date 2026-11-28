@@ -12,6 +12,7 @@ import SiteFooter from "@/components/storefront/SiteFooter";
 import AddedToast from "@/components/storefront/AddedToast";
 import MobileCartBar from "@/components/storefront/MobileCartBar";
 import BottomNav from "@/components/storefront/BottomNav";
+import InstallAppBanner from "@/components/storefront/InstallAppBanner";
 import CustomizeModalHost from "@/components/storefront/CustomizeModalHost";
 import CartDrawerHost from "@/components/storefront/CartDrawerHost";
 import { MENU_TOP_ID } from "@/components/storefront/layout";
@@ -28,6 +29,7 @@ export default function Home() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd }} />
       <div className="min-h-screen bg-sand text-charcoal font-nunito pb-40 md:pb-24 overflow-x-clip">
         <SiteHeader />
+        <InstallAppBanner />
         <HeroBoard />
         <CategoryBar />
 
