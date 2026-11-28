@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { BrandLogo } from "../BrandLogo";
-import { GOOGLE_MAPS_URL, INSTAGRAM_URL, SITE_ADDRESS } from "@/lib/site";
+import { APP_INSTALL_PATH, GOOGLE_MAPS_URL, INSTAGRAM_URL, SITE_ADDRESS } from "@/lib/site";
 import { scheduleLines } from "@/lib/hours";
 import { ANPC_SAL_URL, ANPC_SOL_URL, LEGAL_LINKS } from "@/lib/legal";
 
@@ -33,6 +33,11 @@ export default function SiteFooter() {
               <a href={INSTAGRAM_URL} target="_blank" rel="noopener noreferrer" className="underline underline-offset-2 hover:text-wine">
                 Instagram
               </a>
+            </p>
+            <p className="mt-1">
+              <Link href={APP_INSTALL_PATH} className="underline underline-offset-2 hover:text-wine">
+                Pune Burgerash pe telefon
+              </Link>
             </p>
             <p className="mt-1">© 2026 Burgerash. Toate drepturile rezervate.</p>
           </div>
