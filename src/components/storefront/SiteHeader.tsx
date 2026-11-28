@@ -20,8 +20,8 @@ export default function SiteHeader() {
 
   return (
     <header
-      style={{ height: HEADER_HEIGHT }}
-      className="sticky top-0 z-40 bg-wine text-sand border-b-2 border-charcoal px-4 sm:px-6 flex items-center justify-between gap-3 shadow-md"
+      style={{ height: HEADER_HEIGHT, top: "var(--safe-top)" }}
+      className="sticky z-40 bg-wine text-sand border-b-2 border-charcoal px-4 sm:px-6 flex items-center justify-between gap-3 shadow-md"
     >
       <a href="#" className="flex items-center min-w-0" aria-label="burgerash, începutul paginii">
         <BrandLogo variant="horizontal" tone="sand" className="h-10 w-auto" />

@@ -9,9 +9,12 @@ export const CATEGORY_BAR_ID = "category-bar";
 export const prefersReducedMotion = () =>
   typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-/** Scroll offset that clears the sticky header + category bar. */
+/** Height of the iPhone status bar strip in the installed app (0 on the normal website). See globals.css --safe-top. */
+export const safeTop = () => parseFloat(getComputedStyle(document.body).paddingTop) || 0;
+
+/** Scroll offset that clears the status bar strip (app only) + sticky header + category bar. */
 export const stickyOffset = (extra: number) =>
-  HEADER_HEIGHT + (document.getElementById(CATEGORY_BAR_ID)?.offsetHeight ?? 0) + extra;
+  safeTop() + HEADER_HEIGHT + (document.getElementById(CATEGORY_BAR_ID)?.offsetHeight ?? 0) + extra;
 
 /** Smooth-scroll to a menu section (or the top of the menu for ALL_TAB). */
 export function scrollToTab(tabId: string) {

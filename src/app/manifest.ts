@@ -18,6 +18,11 @@ export default function manifest(): MetadataRoute.Manifest {
     background_color: "#790D20",
     theme_color: "#790D20",
     categories: ["food", "shopping"],
+    // Long-press the app icon (Android): jump straight to a section.
+    shortcuts: [
+      { name: "Meniu", url: "/#meniu", icons: [{ src: "/icons/icon-192.png", sizes: "192x192", type: "image/png" }] },
+      { name: "Locație", url: "/#locatie", icons: [{ src: "/icons/icon-192.png", sizes: "192x192", type: "image/png" }] },
+    ],
     icons: [
       { src: "/icons/icon-192.png", sizes: "192x192", type: "image/png", purpose: "any" },
       { src: "/icons/icon-512.png", sizes: "512x512", type: "image/png", purpose: "any" },

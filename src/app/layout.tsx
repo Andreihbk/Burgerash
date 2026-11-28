@@ -56,11 +56,14 @@ export const metadata: Metadata = {
   },
   twitter: { card: "summary_large_image" },
   // iPhone "Add to Home Screen": open full screen like an app, named Burgerash (icon: src/app/apple-icon.png).
-  appleWebApp: { capable: true, title: SITE_NAME, statusBarStyle: "default" },
+  // black-translucent: the page draws under the status bar; globals.css paints that strip wine (app mode only).
+  appleWebApp: { capable: true, title: SITE_NAME, statusBarStyle: "black-translucent" },
 };
 
 export const viewport: Viewport = {
   themeColor: "#790D20",
+  // Lets the installed app use the full screen (notch / home bar); safe-area padding lives in globals.css.
+  viewportFit: "cover",
 };
 
 export default function RootLayout({
