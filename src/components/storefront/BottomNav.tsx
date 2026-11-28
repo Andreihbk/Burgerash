@@ -1,22 +1,31 @@
 "use client";
 
-import { useEffect, useState } from "react";
-import { House, MapPin, ShoppingBag, UtensilsCrossed } from "lucide-react";
+import { useEffect, useState, useSyncExternalStore } from "react";
+import Link from "next/link";
+import { House, MapPin, ShoppingBag, Smartphone, UtensilsCrossed } from "lucide-react";
 import { useCartStore } from "@/store/cartStore";
 import { useCartSummary } from "./useCartSummary";
 import { ALL_TAB, MENU_TOP_ID, prefersReducedMotion, scrollToTab } from "./layout";
 import { Display } from "@/components/Display";
+import { APP_INSTALL_PATH } from "@/lib/site";
 
 export const BOTTOM_NAV_HEIGHT = 64;
 const LOCATION_ID = "locatie";
 
 type Tab = "home" | "menu" | "location";
 
-/** App-style tab bar, phones only (<768px): Acasă / Meniu / Coș / Locație. */
+const noopSubscribe = () => () => {};
+// Inside the installed app (home-screen icon) the "Aplicație" tab is pointless, so it is hidden there.
+const isInstalledApp = () =>
+  window.matchMedia("(display-mode: standalone)").matches ||
+  (navigator as Navigator & { standalone?: boolean }).standalone === true;
+
+/** App-style tab bar, phones only (<768px): Acasă / Meniu / Coș / Locație / App (not inside the installed app). */
 export default function BottomNav() {
   const openCart = useCartStore((s) => s.openCart);
   const { totalItems } = useCartSummary();
   const [active, setActive] = useState<Tab>("home");
+  const installed = useSyncExternalStore(noopSubscribe, isInstalledApp, () => false);
 
   // Which part of the page is on screen: before the menu = home, after the location top = location.
   useEffect(() => {
@@ -76,6 +85,12 @@ export default function BottomNav() {
           <MapPin className="w-5 h-5" aria-hidden />
           <Display>LOCAȚIE</Display>
         </button>
+        {!installed && (
+          <Link href={APP_INSTALL_PATH} className={item(false)}>
+            <Smartphone className="w-5 h-5" aria-hidden />
+            <Display>APP</Display>
+          </Link>
+        )}
       </div>
     </nav>
   );
