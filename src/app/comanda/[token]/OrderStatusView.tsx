@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { Bike, Check, ClipboardCheck, Flame, MapPin, Package, PartyPopper } from "lucide-react";
+import { ArrowLeft, Bike, Check, ClipboardCheck, Flame, MapPin, Package, PartyPopper } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
 import { BrandLogo } from "@/components/BrandLogo";
 import { Display } from "@/components/Display";
@@ -62,7 +62,8 @@ export default function OrderStatusView({ order, footer }: { order: StatusOrder;
     <main className="min-h-screen bg-sand text-charcoal">
       <header className="bg-wine text-sand border-b-2 border-charcoal px-4 py-3">
         <div className="max-w-xl mx-auto flex items-center justify-between">
-          <Link href="/" className="inline-flex items-center">
+          <Link href="/" aria-label="Înapoi la meniu" className="min-h-11 inline-flex items-center gap-2 text-sand/85 hover:text-sand">
+            <ArrowLeft className="w-5 h-5 shrink-0" aria-hidden />
             <BrandLogo variant="horizontal" tone="sand" className="h-9 w-auto" />
           </Link>
           <span className="font-mono text-sm font-bold">{order.order_number}</span>

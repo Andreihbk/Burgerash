@@ -11,6 +11,7 @@ import { CartFooter, CartStep } from "./cart/CartStep";
 import CheckoutForm from "./cart/CheckoutForm";
 import SuccessStep from "./cart/SuccessStep";
 import { useCheckout } from "./cart/useCheckout";
+import { useCloseOnBack } from "@/lib/useCloseOnBack";
 
 /** Cart drawer shell: header, the current step (cart / checkout / success) and the cart footer. Parts in ./cart (audit R14). */
 export default function CartDrawer() {
@@ -24,6 +25,15 @@ export default function CartDrawer() {
   const soldOutIds = useSoldOutIds();
   const hasSoldOut = items.some((i) => soldOutIds.has(i.product.id));
   const checkout = useCheckout({ orderingOff, isClosed, hasSoldOut });
+  // Phone back: checkout goes back to the cart first, then the drawer closes.
+  useCloseOnBack(isOpen && hydrated, () => {
+    if (checkout.step === "checkout") {
+      checkout.setStep("cart");
+      return true;
+    }
+    if (checkout.step === "success") checkout.setStep("cart");
+    closeCart();
+  });
 
   if (!isOpen || !hydrated) return null;
 
@@ -40,7 +50,12 @@ export default function CartDrawer() {
               <ShoppingBag className="w-6 h-6 text-sand" />
               <h2 className="font-display text-2xl tracking-wide"><Display>COȘUL TĂU</Display></h2>
             </div>
-            <button onClick={closeCart} className="text-sand hover:text-white transition-colors">
+            <button
+              type="button"
+              onClick={closeCart}
+              aria-label="Închide coșul"
+              className="grid place-items-center size-11 -mr-2 text-sand/85 hover:text-sand transition-colors"
+            >
               <X className="w-6 h-6" />
             </button>
           </div>
