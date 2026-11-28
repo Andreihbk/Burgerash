@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import Link from "next/link";
+import { ArrowLeft } from "lucide-react";
 import { BrandLogo } from "@/components/BrandLogo";
 import { safeNext } from "@/lib/safe-next";
 import { Display } from "@/components/Display";
@@ -46,6 +48,10 @@ export default async function StaffAuthLoginPage({
         <button type="submit" className="min-h-14 bg-wine text-sand font-display text-2xl tracking-wide">
           <Display>INTRĂ</Display>
         </button>
+        <Link href="/" className="min-h-11 inline-flex items-center justify-center gap-1.5 font-mono text-sm font-bold text-charcoal/75 hover:text-wine">
+          <ArrowLeft className="w-4 h-4 shrink-0" aria-hidden />
+          Înapoi la site
+        </Link>
       </form>
     </main>
   );

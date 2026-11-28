@@ -32,7 +32,7 @@ export default function SuccessStep({
       )}
       <button
         onClick={onBackToMenu}
-        className="mt-4 bg-wine text-white font-display text-xl px-6 py-3 rounded shadow-[3px_3px_0px_0px_var(--color-charcoal)]"
+        className="mt-4 bg-wine text-sand font-display text-xl px-6 py-3 rounded shadow-[3px_3px_0px_0px_var(--color-charcoal)]"
       >
         <Display>ÎNAPOI LA MENIU</Display>
       </button>

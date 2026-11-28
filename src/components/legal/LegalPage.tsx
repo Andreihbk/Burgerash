@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { ArrowLeft } from "lucide-react";
 import type { ReactNode } from "react";
 import { BrandLogo } from "../BrandLogo";
 import { Display } from "../Display";
@@ -21,7 +22,8 @@ export default function LegalPage({
         <Link href="/" aria-label="burgerash, înapoi la meniu">
           <BrandLogo variant="horizontal" tone="sand" className="h-10 w-auto" />
         </Link>
-        <Link href="/" className="font-display text-lg tracking-wider text-sand/80 hover:text-sand">
+        <Link href="/" className="min-h-11 inline-flex items-center gap-1.5 font-display text-lg tracking-wider text-sand/85 hover:text-sand">
+          <ArrowLeft className="w-5 h-5 shrink-0" aria-hidden />
           <Display>ÎNAPOI LA MENIU</Display>
         </Link>
       </header>

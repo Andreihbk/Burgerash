@@ -8,6 +8,7 @@ import { EMAIL_ERROR, isValidEmail } from "@/lib/email";
 import { HONEYPOT_FIELD } from "@/lib/bot-check";
 import { PRIVACY_PATH, TERMS_PATH } from "@/lib/legal";
 import { ORDER_LIMITS } from "@/lib/order-input";
+import { ArrowLeft } from "lucide-react";
 import { Display } from "@/components/Display";
 import type { Checkout } from "./useCheckout";
 
@@ -45,9 +46,10 @@ export default function CheckoutForm({
       <button
         type="button"
         onClick={() => setStep("cart")}
-        className="text-xs font-mono font-bold text-wine underline mb-2 block"
+        className="min-h-11 inline-flex items-center gap-1.5 text-sm font-mono font-bold text-wine hover:text-charcoal"
       >
-        ← Înapoi la produsele din coș
+        <ArrowLeft className="w-4 h-4 shrink-0" aria-hidden />
+        Înapoi la coș
       </button>
 
       <h3 className="font-display text-3xl text-charcoal mb-4"><Display>DETALII LIVRARE</Display></h3>
