@@ -11,7 +11,7 @@ import CartUpsell from "@/components/storefront/CartUpsell";
 import PickupTimePicker from "@/components/storefront/PickupTimePicker";
 import FreeDeliveryBar from "@/components/storefront/FreeDeliveryBar";
 
-/** Step 1: banners, delivery/pickup toggle, items, upsell, cutlery and tip. */
+/** Step 1: banners, delivery/pickup toggle, items, upsell, cutlery (tip is on the checkout step). */
 export function CartStep({
   orderingOff,
   isClosed,
@@ -29,8 +29,6 @@ export function CartStep({
     setFulfillmentType,
     cutlerySets,
     setCutlerySets,
-    tipAmount,
-    setTipAmount,
     updateQuantity,
     removeItem,
   } = useCartStore();
@@ -143,8 +141,8 @@ export function CartStep({
 
           <CartUpsell soldOutIds={soldOutIds} />
 
-          {/* Extras: Cutlery & Tip */}
-          <div className="bg-white border-2 border-charcoal rounded-lg p-4 space-y-4 mt-6 shadow-[3px_3px_0px_0px_var(--color-charcoal)]">
+          {/* Extras: Cutlery */}
+          <div className="bg-white border-2 border-charcoal rounded-lg p-4 mt-6 shadow-[3px_3px_0px_0px_var(--color-charcoal)]">
             <div className="flex justify-between items-center">
               <span className="font-display text-lg"><Display>SETURI TACĂMURI (Gratis)</Display></span>
               <div className="flex items-center gap-2 border-2 border-charcoal rounded px-2 py-0.5 bg-sand">
@@ -155,23 +153,6 @@ export function CartStep({
                 <button onClick={() => setCutlerySets(cutlerySets + 1)} className="hover:text-wine">
                   <Plus className="w-3.5 h-3.5" />
                 </button>
-              </div>
-            </div>
-
-            <div className="flex flex-wrap justify-between items-center gap-2 pt-3 border-t border-charcoal/10">
-              <span className="font-display text-lg"><Display>BACȘIȘ ECHIPĂ</Display></span>
-              <div className="flex gap-1.5">
-                {[0, 3, 5, 10].map((val) => (
-                  <button
-                    key={val}
-                    onClick={() => setTipAmount(val)}
-                    className={`font-mono text-xs font-bold px-2.5 py-1 rounded border-2 border-charcoal transition-all ${
-                      tipAmount === val ? "bg-wine text-white" : "bg-sand text-charcoal"
-                    }`}
-                  >
-                    {formatLei(val)}
-                  </button>
-                ))}
               </div>
             </div>
           </div>

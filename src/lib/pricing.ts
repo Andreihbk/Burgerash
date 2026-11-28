@@ -8,7 +8,7 @@ export const DELIVERY_FEE_STANDARD = 12.0;
 export const FREE_DELIVERY_THRESHOLD = 120.0;
 
 const MAX_QUANTITY_PER_LINE = ORDER_LIMITS.maxQuantityPerLine;
-const MAX_TIP = 500;
+export const MAX_TIP = 500;
 const MAX_CUTLERY_SETS = 20;
 
 export function roundMoney(value: number): number {
