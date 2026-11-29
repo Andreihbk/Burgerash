@@ -116,7 +116,7 @@ export default function LocationMap() {
       <span className="pointer-events-none absolute left-3 top-3 rounded-md border-2 border-charcoal bg-wine px-2.5 py-1 font-nunito text-xs font-black tracking-wider text-sand shadow-[2px_2px_0px_0px_var(--color-charcoal)]">
         LIVRARE {radiusKm.toLocaleString("ro-RO", { maximumFractionDigits: 1 })} KM
       </span>
-      <span className="absolute bottom-1 right-2 font-mono text-[9px] text-charcoal/60">{ATTRIBUTION}</span>
+      <span className="absolute bottom-1 right-2 font-mono text-[9px] text-charcoal/80">{ATTRIBUTION}</span>
       {SHOW_SLIDER && (
         <label className="absolute bottom-6 left-3 right-3 sm:right-auto sm:w-64 z-10 bg-sand border-2 border-charcoal rounded-lg px-3 py-2 font-mono text-xs font-bold text-charcoal">
           Rază livrare: {radiusKm.toFixed(1)} km

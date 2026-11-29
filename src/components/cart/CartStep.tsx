@@ -80,7 +80,7 @@ export function CartStep({
       {fulfillmentType === "pickup" && items.length > 0 && <PickupTimePicker />}
 
       {items.length === 0 ? (
-        <div className="text-center py-16 text-charcoal/60 font-nunito font-bold">
+        <div className="text-center py-16 text-charcoal/80 font-nunito font-bold">
           <p className="text-lg mb-2">Coșul tău este gol momentan.</p>
           <p className="text-sm">Carnea e proaspătă, plita e caldă. Alege ceva.</p>
         </div>
@@ -99,7 +99,7 @@ export function CartStep({
                       EPUIZAT - scoate-l din coș ca să continui
                     </p>
                   )}
-                  <p className="font-nunito font-bold text-xs text-charcoal/60">
+                  <p className="font-nunito font-bold text-xs text-charcoal/80">
                     {formatLei(item.unitPriceWithModifiers)} / buc
                   </p>
                 </div>
