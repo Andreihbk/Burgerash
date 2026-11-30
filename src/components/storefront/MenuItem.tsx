@@ -55,13 +55,13 @@ export default function MenuItem({ product }: { product: Product }) {
         </p>
 
         {product.allergens === null && (
-          <p className="hidden md:block font-nunito text-xs text-charcoal/60 mb-3">Alergeni: întreabă-ne</p>
+          <p className="hidden md:block font-nunito text-xs text-charcoal/80 mb-3">Alergeni: întreabă-ne</p>
         )}
       </div>
 
       <div className="relative z-10 shrink-0 md:flex md:items-center md:justify-between md:pt-4 md:border-t-2 md:border-charcoal/10 md:mt-auto md:gap-2">
         <div className="hidden md:block">
-          <span className="text-[10px] font-mono text-charcoal/60 block">
+          <span className="text-[10px] font-mono text-charcoal/80 block">
             {product.weight_label ? `GRAMAJ ${product.weight_label}` : "PREȚ"}
           </span>
           <span className="font-nunito font-black text-2xl text-charcoal">

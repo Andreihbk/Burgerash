@@ -28,7 +28,7 @@ export default function CartUpsell({ soldOutIds }: { soldOutIds: ReadonlySet<str
             <div className="min-w-0">
               <p className="font-display text-lg leading-tight text-charcoal"><Display>{product.name}</Display></p>
               {product.weight_label && (
-                <p className="font-mono text-[11px] text-charcoal/60">{product.weight_label}</p>
+                <p className="font-mono text-[11px] text-charcoal/80">{product.weight_label}</p>
               )}
             </div>
             <button

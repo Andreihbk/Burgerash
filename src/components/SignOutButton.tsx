@@ -13,6 +13,8 @@ export default function SignOutButton() {
     try {
       await supabase.auth.signOut();
     } finally {
+      // Full load on purpose (see comment above), so not router.push.
+      // eslint-disable-next-line @next/next/no-location-assign-relative-destination
       window.location.assign("/staff/login");
     }
   }
