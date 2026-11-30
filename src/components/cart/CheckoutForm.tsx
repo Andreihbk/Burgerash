@@ -11,6 +11,7 @@ import { ORDER_LIMITS } from "@/lib/order-input";
 import { ArrowLeft } from "lucide-react";
 import { Display } from "@/components/Display";
 import type { Checkout } from "./useCheckout";
+import TipPicker from "./TipPicker";
 
 /** Step 2: contact + address form. State and submit live in useCheckout. */
 export default function CheckoutForm({
@@ -24,7 +25,7 @@ export default function CheckoutForm({
   isClosed: boolean;
   hasSoldOut: boolean;
 }) {
-  const { fulfillmentType, getGrandTotal } = useCartStore();
+  const { fulfillmentType, tipAmount, getGrandTotal } = useCartStore();
   const grandTotal = getGrandTotal();
   const {
     setStep,
@@ -174,6 +175,13 @@ export default function CheckoutForm({
           placeholder="Fără ceapă la clasic, sos extra..."
         />
       </div>
+
+      <TipPicker />
+      {tipAmount > 0 && (
+        <p className="font-nunito text-sm font-bold text-charcoal">
+          Total cu bacșiș: <span className="text-wine">{formatLei(grandTotal)}</span>
+        </p>
+      )}
 
       <label className="flex items-start gap-2 font-nunito font-semibold text-sm cursor-pointer">
         <input
