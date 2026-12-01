@@ -15,20 +15,20 @@ describe("nextScheduleStart (Ebriza snooze end)", () => {
   });
 });
 
-// Hours: every day 12:00 - 23:00. Bucharest is UTC+2 in winter, UTC+3 in summer.
+// Hours: every day 12:00 - 22:00. Bucharest is UTC+2 in winter, UTC+3 in summer.
 // 2026-11-18 = Wednesday, 2026-11-21 = Saturday.
 describe("getStatus", () => {
   it("is open on a weekday afternoon", () => {
     const s = getStatus(new Date("2026-11-18T12:00:00Z")); // 14:00 local
     expect(s.open).toBe(true);
-    expect(statusLabel(s)).toBe("Deschis până la 23:00");
+    expect(statusLabel(s)).toBe("Deschis până la 22:00");
   });
 
-  it("opens exactly at 12:00 and closes exactly at 23:00", () => {
+  it("opens exactly at 12:00 and closes exactly at 22:00", () => {
     expect(getStatus(new Date("2026-11-18T10:00:00Z")).open).toBe(true);
     expect(getStatus(new Date("2026-11-18T09:59:00Z")).open).toBe(false);
-    expect(getStatus(new Date("2026-11-18T20:59:00Z")).open).toBe(true);
-    expect(getStatus(new Date("2026-11-18T21:00:00Z")).open).toBe(false);
+    expect(getStatus(new Date("2026-11-18T19:59:00Z")).open).toBe(true);
+    expect(getStatus(new Date("2026-11-18T20:00:00Z")).open).toBe(false);
   });
 
   it("before opening says today", () => {
@@ -44,8 +44,8 @@ describe("getStatus", () => {
   it("weekend has the same hours", () => {
     expect(getStatus(new Date("2026-11-21T09:59:00Z")).open).toBe(false); // 11:59 Sat
     expect(getStatus(new Date("2026-11-21T10:00:00Z")).open).toBe(true); // 12:00 Sat
-    expect(getStatus(new Date("2026-11-21T20:59:00Z")).closesAt).toBe("23:00");
-    expect(getStatus(new Date("2026-11-21T21:00:00Z")).open).toBe(false); // 23:00 Sat
+    expect(getStatus(new Date("2026-11-21T19:59:00Z")).closesAt).toBe("22:00");
+    expect(getStatus(new Date("2026-11-21T20:00:00Z")).open).toBe(false); // 22:00 Sat
   });
 
   it("uses Bucharest time in summer (UTC+3)", () => {
@@ -56,7 +56,7 @@ describe("getStatus", () => {
 
 describe("scheduleLines", () => {
   it("shows one daily line", () => {
-    expect(scheduleLines()).toEqual([{ label: "Zilnic", hours: "12:00 - 23:00" }]);
+    expect(scheduleLines()).toEqual([{ label: "Zilnic", hours: "12:00 - 22:00" }]);
   });
 });
 

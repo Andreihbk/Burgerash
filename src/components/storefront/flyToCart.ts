@@ -1,4 +1,5 @@
 import { prefersReducedMotion } from "./layout";
+import { isOrderingEnabled } from "@/lib/ordering";
 
 /**
  * Small "added" feedback: a copy of the product sticker flies from the card to the cart button.
@@ -6,7 +7,7 @@ import { prefersReducedMotion } from "./layout";
  * The cart buttons carry `data-cart-target`; the first one that is visible on screen is used.
  */
 export function flyToCart(from: Element) {
-  if (typeof window === "undefined" || prefersReducedMotion()) return;
+  if (typeof window === "undefined" || prefersReducedMotion() || !isOrderingEnabled()) return;
   const sticker = from.closest("li")?.querySelector("svg");
   const target = Array.from(document.querySelectorAll<HTMLElement>("[data-cart-target]")).find((el) => {
     const r = el.getBoundingClientRect();

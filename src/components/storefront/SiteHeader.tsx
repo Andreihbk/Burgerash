@@ -8,7 +8,6 @@ import { useUiStore } from "@/store/uiStore";
 import { HEADER_HEIGHT } from "./layout";
 import { useCartSummary } from "./useCartSummary";
 import { useStorefrontStatus } from "./useStorefrontStatus";
-import { isOrderingEnabled } from "@/lib/ordering";
 import LastOrderLink from "./LastOrderLink";
 import { Display } from "@/components/Display";
 
@@ -43,8 +42,7 @@ export default function SiteHeader() {
 
         <LastOrderLink />
 
-        {/* Pre-launch: no status here (the red band + "Azi la Burgerash" card say we open soon). */}
-        {isOrderingEnabled() && status && (
+        {status && (
           <div className="flex lg:hidden items-center gap-1.5 text-xs font-nunito font-bold" aria-label="Program">
             <span
               aria-hidden
@@ -54,7 +52,7 @@ export default function SiteHeader() {
           </div>
         )}
 
-        {isOrderingEnabled() && status && (
+        {status && (
           <div className="hidden lg:flex items-center gap-2 text-xs font-nunito font-bold" aria-label="Program">
             <span
               aria-hidden

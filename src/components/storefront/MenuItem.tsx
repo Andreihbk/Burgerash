@@ -8,6 +8,7 @@ import { useIsSoldOut } from "@/lib/useSoldOut";
 import type { Product } from "@/types/database";
 import { Display } from "@/components/Display";
 import { flyToCart } from "./flyToCart";
+import { isOrderingEnabled, ORDERING_SOON } from "@/lib/ordering";
 import ProductActions from "./ProductActions";
 import { isCustomizable } from "./ids";
 
@@ -82,7 +83,7 @@ export default function MenuItem({ product }: { product: Product }) {
                 notifyAdded(product.name);
                 flyToCart(e.currentTarget);
               }}
-              aria-label={`Adaugă ${product.name} în coș`}
+              aria-label={isOrderingEnabled() ? `Adaugă ${product.name} în coș` : `${product.name}: ${ORDERING_SOON}`}
               className="grid place-items-center w-11 h-11 rounded-full bg-wine text-sand border-2 border-charcoal shadow-[2px_2px_0px_0px_var(--color-charcoal)] active:translate-y-px disabled:opacity-50 disabled:pointer-events-none"
             >
               <Plus className="w-5 h-5 stroke-[3]" />

@@ -10,6 +10,7 @@ import FaqSection from "@/components/storefront/FaqSection";
 import InstagramStrip from "@/components/storefront/InstagramStrip";
 import SiteFooter from "@/components/storefront/SiteFooter";
 import AddedToast from "@/components/storefront/AddedToast";
+import OrderingSoonModal from "@/components/storefront/OrderingSoonModal";
 import MobileCartBar from "@/components/storefront/MobileCartBar";
 import BottomNav from "@/components/storefront/BottomNav";
 import InstallAppBanner from "@/components/storefront/InstallAppBanner";
@@ -57,6 +58,7 @@ export default function Home() {
         <SiteFooter />
         <ScrollEffects />
         <AddedToast />
+        <OrderingSoonModal />
         <MobileCartBar />
         <BottomNav />
         <AppLaunch />

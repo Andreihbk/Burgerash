@@ -2,7 +2,7 @@
 
 import { useCartStore } from "@/store/cartStore";
 import { normalizeRoPhone, PHONE_ERROR } from "@/lib/phone";
-import { OPENING_SOON } from "@/lib/ordering";
+import { ORDERING_SOON } from "@/lib/ordering";
 import { formatLei } from "@/lib/format";
 import { EMAIL_ERROR, isValidEmail } from "@/lib/email";
 import { HONEYPOT_FIELD } from "@/lib/bot-check";
@@ -204,11 +204,11 @@ export default function CheckoutForm({
         disabled={isSubmitting || orderingOff || isClosed || hasSoldOut}
         className="w-full bg-wine text-white font-display text-2xl py-4 rounded-lg shadow-[4px_4px_0px_0px_var(--color-charcoal)] hover:bg-charcoal transition-all mt-6 disabled:opacity-50"
       >
-        <Display>{orderingOff ? OPENING_SOON.toUpperCase() : isClosed ? "Suntem închiși acum" : hasSoldOut ? "Produs epuizat în coș" : isSubmitting ? "SE TRIMITE..." : `PLASEAZĂ COMANDA · ${formatLei(grandTotal)}`}</Display>
+        <Display>{orderingOff ? "ONLINE ÎN CURÂND" : isClosed ? "Suntem închiși acum" : hasSoldOut ? "Produs epuizat în coș" : isSubmitting ? "SE TRIMITE..." : `PLASEAZĂ COMANDA · ${formatLei(grandTotal)}`}</Display>
       </button>
       {orderingOff && (
         <p className="mt-3 text-center font-nunito text-sm font-bold text-charcoal/70">
-          Comenzile online pornesc la lansare. Până atunci nu se trimite nimic.
+          {ORDERING_SOON}. Până atunci nu se trimite nimic.
         </p>
       )}
     </form>
