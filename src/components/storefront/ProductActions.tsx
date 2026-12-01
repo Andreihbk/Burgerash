@@ -7,6 +7,7 @@ import { useIsSoldOut } from "@/lib/useSoldOut";
 import type { Product } from "@/types/database";
 import { Display } from "@/components/Display";
 import { flyToCart } from "./flyToCart";
+import { isOrderingEnabled, ORDERING_SOON } from "@/lib/ordering";
 
 // The only client part of a product card: add to cart / open the customize modal.
 export default function ProductActions({ product, customizable }: { product: Product; customizable: boolean }) {
@@ -45,10 +46,21 @@ export default function ProductActions({ product, customizable }: { product: Pro
           notifyAdded(product.name);
           flyToCart(e.currentTarget);
         }}
-        className="disabled:opacity-50 disabled:pointer-events-none bg-wine text-sand border-2 border-charcoal px-4 py-2.5 rounded-lg font-display text-lg flex items-center gap-1.5 shadow-[2px_2px_0px_0px_var(--color-charcoal)] hover:bg-charcoal active:translate-y-[1px] transition-all"
+        aria-describedby={isOrderingEnabled() ? undefined : `soon-${product.id}`}
+        className="group/add relative disabled:opacity-50 disabled:pointer-events-none bg-wine text-sand border-2 border-charcoal px-4 py-2.5 rounded-lg font-display text-lg flex items-center gap-1.5 shadow-[2px_2px_0px_0px_var(--color-charcoal)] hover:bg-charcoal active:translate-y-[1px] transition-all"
       >
         <Plus className="w-5 h-5 stroke-[3]" />
         <span><Display>ADAUGĂ</Display></span>
+        {!isOrderingEnabled() && (
+          // Tooltip on hover/focus while online ordering is not live yet.
+          <span
+            id={`soon-${product.id}`}
+            role="tooltip"
+            className="pointer-events-none absolute bottom-full right-0 mb-2 w-max max-w-[220px] rounded-md border-2 border-charcoal bg-charcoal px-2.5 py-1.5 font-nunito text-xs font-bold normal-case tracking-normal text-sand opacity-0 transition-opacity group-hover/add:opacity-100 group-focus-visible/add:opacity-100"
+          >
+            {ORDERING_SOON}
+          </span>
+        )}
       </button>
     </div>
   );

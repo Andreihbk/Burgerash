@@ -18,9 +18,9 @@ export const CONTACT: { phone: string | null; address: string | null } = {
 
 type DayHours = { open: number; close: number }; // minutes from midnight; close 1440 = midnight
 
-// Since 2026-11-25: every day 12:00 - 23:00. Keep WEEKDAY/WEEKEND split so different weekend hours stay a one-line change.
-const WEEKDAY: DayHours = { open: 12 * 60, close: 23 * 60 };
-const WEEKEND: DayHours = { open: 12 * 60, close: 23 * 60 };
+// Since 2026-12-01: every day 12:00 - 22:00. Keep WEEKDAY/WEEKEND split so different weekend hours stay a one-line change.
+const WEEKDAY: DayHours = { open: 12 * 60, close: 22 * 60 };
+const WEEKEND: DayHours = { open: 12 * 60, close: 22 * 60 };
 
 /** Index 0 = Sunday ... 6 = Saturday. */
 export const HOURS: readonly DayHours[] = [WEEKEND, WEEKDAY, WEEKDAY, WEEKDAY, WEEKDAY, WEEKDAY, WEEKEND];
@@ -34,9 +34,9 @@ export const formatTime = (minutes: number) => {
 
 export type OpeningStatus = {
   open: boolean;
-  /** Today's hours, e.g. "12:00 - 23:00". */
+  /** Today's hours, e.g. "12:00 - 22:00". */
   todayHours: string;
-  /** When open: closing time, e.g. "23:00". */
+  /** When open: closing time, e.g. "22:00". */
   closesAt: string | null;
   /** When closed: next opening, e.g. { when: "mâine", time: "12:00" }. */
   next: { when: string; time: string } | null;
@@ -93,7 +93,7 @@ export function nextScheduleStart(now: Date = new Date()): Date {
   return result;
 }
 
-/** Shown once, in the location section next to the hours: we close at 23:00, or earlier if we sell out. */
+/** Shown once, in the location section next to the hours: we close at 22:00, or earlier if we sell out. */
 export const SELL_OUT_NOTE = "până la ultimul burger";
 
 export function statusLabel(status: OpeningStatus): string {

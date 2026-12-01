@@ -114,7 +114,7 @@ export function HeroFulfillmentButtons() {
         >
           <Icon className="w-7 h-7" aria-hidden />
           <span className="font-display text-2xl leading-none tracking-wide"><Display>{label}</Display></span>
-          <span className="font-nunito font-bold text-xs text-sand/80">{sub}</span>
+          <span className="font-nunito font-bold text-xs text-sand/80">{isOrderingEnabled() ? sub : "Online în curând"}</span>
         </button>
       ))}
     </div>
@@ -136,11 +136,9 @@ export function HeroOrderButton() {
 
 /**
  * One status line with an LED dot. Empty until the client knows the time (no false "open" claim in SSR).
- * Pre-launch: not shown at all (the red band + "Azi la Burgerash" card already say we open soon).
  */
 export function HeroStatusLine() {
   const status = useStorefrontStatus();
-  if (!isOrderingEnabled()) return null;
   return (
     <p
       className="mt-4 min-h-8 flex items-center gap-2 font-nunito font-bold text-sm sm:text-base text-charcoal"

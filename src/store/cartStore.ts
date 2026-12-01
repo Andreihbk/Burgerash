@@ -3,6 +3,7 @@ import { persist } from "zustand/middleware";
 import { FulfillmentType, OrderItemModifier, Product } from "@/types/database";
 import { getDeliveryFee } from "@/lib/pricing";
 import { reconcileCartItems } from "@/lib/cart-reconcile";
+import { isOrderingEnabled } from "@/lib/ordering";
 
 export interface CartLineItem {
   cartItemId: string; // Hash unic produs + modificatori + notă
@@ -68,6 +69,8 @@ export const useCartStore = create<CartState>()(
       setTipAmount: (tip) => set({ tipAmount: Math.max(0, tip) }),
 
       addItem: (product, modifiers = [], note = "", quantity = 1) => {
+        // Online ordering not live yet: nothing goes into the cart (the toast says why).
+        if (!isOrderingEnabled()) return;
         const cartItemId = buildCartItemId(product.id, modifiers, note);
         const modifiersTotal = modifiers.reduce((sum, m) => sum + Number(m.price || 0), 0);
         const unitPriceWithModifiers = Number(product.price) + modifiersTotal;
