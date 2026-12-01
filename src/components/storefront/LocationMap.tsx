@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import type { GeoJSONSource, Map as MapLibreMap } from "maplibre-gl";
 import { DELIVERY_RADIUS_KM, SITE_COORDS } from "@/lib/site";
 import { BRAND_MAP_STYLE } from "./mapStyle";
+import { isOrderingEnabled } from "@/lib/ordering";
 
 // TEMPORARY: radius slider is only for tuning the circle locally (NEXT_PUBLIC_MAP_TUNING=true).
 const SHOW_SLIDER = process.env.NEXT_PUBLIC_MAP_TUNING === "true";
@@ -114,7 +115,7 @@ export default function LocationMap() {
     <div className="relative h-[320px] md:h-full md:min-h-[420px]">
       <div ref={containerRef} className="h-full w-full" role="img" aria-label="Hartă: locația Burgerash și zona de livrare de 1 km" />
       <span className="pointer-events-none absolute left-3 top-3 rounded-md border-2 border-charcoal bg-wine px-2.5 py-1 font-nunito text-xs font-black tracking-wider text-sand shadow-[2px_2px_0px_0px_var(--color-charcoal)]">
-        LIVRARE {radiusKm.toLocaleString("ro-RO", { maximumFractionDigits: 1 })} KM
+        LIVRARE {radiusKm.toLocaleString("ro-RO", { maximumFractionDigits: 1 })} KM{isOrderingEnabled() ? "" : " · ÎN CURÂND"}
       </span>
       <span className="absolute bottom-1 right-2 font-mono text-[9px] text-charcoal/80">{ATTRIBUTION}</span>
       {SHOW_SLIDER && (

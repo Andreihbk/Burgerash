@@ -1,6 +1,7 @@
 import Image from "next/image";
 import heroPhoto from "../../../public/images/marketing/hero-tray-fries.jpg";
 import { Display } from "@/components/Display";
+import { isOrderingEnabled } from "@/lib/ordering";
 import Ticker from "./Ticker";
 import PhotoStrip from "./PhotoStrip";
 import { HeroFulfillmentButtons, HeroOrderButton, HeroStatusLine, HeroStickerStack } from "./HeroIslands";
@@ -30,7 +31,10 @@ export default function HeroBoard() {
           <HeroOrderButton />
 
           <ul className="mt-6 flex flex-wrap gap-2">
-            {["Livrare proprie", "Ridicare în 15 min", "Plata online cu cardul"].map((f) => (
+            {(isOrderingEnabled()
+              ? ["Livrare proprie", "Ridicare în 15 min", "Plata online cu cardul"]
+              : ["Pe loc, la geam", "Livrare în curând", "Comenzi online în curând"]
+            ).map((f) => (
               <li
                 key={f}
                 className="font-nunito font-bold text-xs sm:text-sm leading-none px-3 py-2 rounded-md bg-wine text-sand"

@@ -1,14 +1,12 @@
 import { BurgerGlyph } from "../BrandLogo";
 import { Display } from "@/components/Display";
+import { isOrderingEnabled } from "@/lib/ordering";
 
-const ITEMS = [
-  "YOUR LOCAL BURGER SPOT",
-  "HANDCRAFTED BURGERS",
-  "CARNE PROASPĂTĂ, ZILNIC",
-  "LIVRARE PROPRIE",
-  "RIDICARE ÎN 15 MIN",
-  "PLATA ONLINE CU CARDUL",
-];
+const BASE = ["YOUR LOCAL BURGER SPOT", "HANDCRAFTED BURGERS", "CARNE PROASPĂTĂ, ZILNIC"];
+// Before launch: no promise of delivery / online pickup / card payment yet.
+const ITEMS = isOrderingEnabled()
+  ? [...BASE, "LIVRARE PROPRIE", "RIDICARE ÎN 15 MIN", "PLATA ONLINE CU CARDUL"]
+  : [...BASE, "PE LOC, LA GEAM", "LIVRARE ÎN CURÂND"];
 
 // Each loop repeats the list twice (wide screens); the track holds two loops, so translating
 // it by -50% wraps seamlessly.
