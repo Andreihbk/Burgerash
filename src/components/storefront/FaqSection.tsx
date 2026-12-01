@@ -3,22 +3,37 @@ import { scheduleLines } from "@/lib/hours";
 import { DELIVERY_FEE_STANDARD, FREE_DELIVERY_THRESHOLD } from "@/lib/pricing";
 import { DELIVERY_RADIUS_KM, SITE_ADDRESS } from "@/lib/site";
 import { Display } from "@/components/Display";
+import { isOrderingEnabled } from "@/lib/ordering";
 
 const hours = scheduleLines()
   .map((l) => `${l.label}, ${l.hours}`)
   .join("; ");
 
+const live = isOrderingEnabled();
+const zone = `în raza de ${DELIVERY_RADIUS_KM} km de ${SITE_ADDRESS.street}`;
+
 // Only facts the site already guarantees (hours, zone, fees, card payment). Keep answers to one or two lines.
+// Before launch (online ordering off) the delivery / pickup / payment answers say "în curând".
 const FAQ: { q: string; a: string }[] = [
   { q: "Când sunteți deschiși?", a: `${hours}.` },
   { q: "Carnea e congelată?", a: "Nu. E proaspătă, în fiecare zi. De-asta uneori se termină înainte de 22." },
   {
     q: "Unde livrați?",
-    a: `În raza de ${DELIVERY_RADIUS_KM} km de ${SITE_ADDRESS.street}. Livrarea costă ${DELIVERY_FEE_STANDARD} lei și e gratuită peste ${FREE_DELIVERY_THRESHOLD} lei.`,
+    a: live
+      ? `${zone.charAt(0).toUpperCase()}${zone.slice(1)}. Livrarea costă ${DELIVERY_FEE_STANDARD} lei și e gratuită peste ${FREE_DELIVERY_THRESHOLD} lei.`
+      : `Livrarea pornește în curând, ${zone}. Până atunci, te așteptăm la geam.`,
   },
-  { q: "Pot să vin să o iau eu?", a: "Sigur. Alegi Pick Up, alegi ora, iar comanda te așteaptă la geam." },
-  { q: "Cum plătesc?", a: "Online, cu cardul, când trimiți comanda." },
-  { q: "Vă găsesc și pe Glovo sau Wolt?", a: "Da. Direct de aici însă comanda ajunge la noi fără intermediari." },
+  {
+    q: "Pot să vin să o iau eu?",
+    a: live
+      ? "Sigur. Alegi Pick Up, alegi ora, iar comanda te așteaptă la geam."
+      : "Sigur, vino la geam: burgerul se face pe loc. Comanda online cu ridicare vine în curând.",
+  },
+  { q: "Cum plătesc?", a: live ? "Online, cu cardul, când trimiți comanda." : "Plata online cu cardul vine odată cu comenzile online." },
+  {
+    q: "Vă găsesc și pe Glovo sau Wolt?",
+    a: live ? "Da. Direct de aici însă comanda ajunge la noi fără intermediari." : "În curând. Până atunci, te așteptăm la geam.",
+  },
 ];
 
 /** Mini FAQ: native <details>, no JS. */

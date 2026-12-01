@@ -3,6 +3,7 @@ import { MapPin, Navigation } from "lucide-react";
 import trayHand from "../../../public/images/marketing/location-tray-hand.jpg";
 import { SELL_OUT_NOTE, scheduleLines } from "@/lib/hours";
 import { DELIVERY_RADIUS_KM, GOOGLE_MAPS_URL, SITE_ADDRESS } from "@/lib/site";
+import { isOrderingEnabled } from "@/lib/ordering";
 import OpenCartButton from "./OpenCartButton";
 import PartnerApps from "./PartnerApps";
 import LocationMapLoader from "./LocationMapLoader";
@@ -25,7 +26,7 @@ export default function LocationSection() {
             Fix lângă liceu, în {SITE_ADDRESS.sector}, {SITE_ADDRESS.city}. Urmărește mirosul de vită Black Angus caramelizată pe plită.
           </p>
           <address className="not-italic font-nunito font-extrabold text-xl mb-1">{SITE_ADDRESS.line}</address>
-          <p className="font-mono text-xs text-sand/80 mb-4">Livrare în raza de {DELIVERY_RADIUS_KM} km</p>
+          <p className="font-mono text-xs text-sand/80 mb-4">Livrare în raza de {DELIVERY_RADIUS_KM} km{isOrderingEnabled() ? "" : " · în curând"}</p>
           <div className="mb-6 flex flex-wrap items-center gap-x-5 gap-y-3">
             <a
               href={GOOGLE_MAPS_URL}
@@ -70,12 +71,14 @@ export default function LocationSection() {
         <div className="sm:flex-1 sm:min-w-[260px]">
           <h2 className="font-display text-4xl sm:text-5xl mb-4"><Display>LIVRARE PROPRIE & PICKUP</Display></h2>
           <p className="font-nunito font-bold text-base text-charcoal/90 max-w-2xl">
-            Comandă direct de pe site fără comisioane ascunse. Livrare gratuită în cartier la comenzi de peste 120 LEI sau ridicare direct de la geam în 15 minute.
+            {isOrderingEnabled()
+              ? "Comandă direct de pe site fără comisioane ascunse. Livrare gratuită în cartier la comenzi de peste 120 LEI sau ridicare direct de la geam în 15 minute."
+              : "Livrarea în cartier și comenzile online cu ridicare de la geam vin în curând. Până atunci, burgerii se fac pe loc, la geam."}
           </p>
         </div>
         <div className="self-start shrink-0 flex flex-col gap-4 w-full lg:w-[400px]">
           <OpenCartButton className="w-full bg-wine text-sand font-display text-2xl sm:text-3xl lg:text-4xl px-6 sm:px-8 py-5 rounded-lg border-2 border-charcoal shadow-[4px_4px_0px_0px_var(--color-charcoal)] hover:bg-charcoal transition-all">
-            <Display>DESCHIDE COȘUL DE COMANDĂ</Display>
+            <Display>{isOrderingEnabled() ? "DESCHIDE COȘUL DE COMANDĂ" : "COMENZI ONLINE ÎN CURÂND"}</Display>
           </OpenCartButton>
           <PartnerApps />
         </div>

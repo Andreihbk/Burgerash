@@ -15,6 +15,7 @@ interface UiState {
   closeCustomize: () => void;
   notifyAdded: (name: string) => void;
   clearAdded: () => void;
+  openOrderingSoon: () => void;
   closeOrderingSoon: () => void;
 }
 
@@ -29,5 +30,6 @@ export const useUiStore = create<UiState>()((set) => ({
   notifyAdded: (name) =>
     set((s) => (isOrderingEnabled() ? { lastAdded: { name }, addedSeq: s.addedSeq + 1 } : { orderingSoonOpen: true })),
   clearAdded: () => set({ lastAdded: null }),
+  openOrderingSoon: () => set({ orderingSoonOpen: true }),
   closeOrderingSoon: () => set({ orderingSoonOpen: false }),
 }));
