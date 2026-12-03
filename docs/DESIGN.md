@@ -39,6 +39,7 @@ No generic marketing lines.
   - `playsInline muted loop`, no controls, aria-hidden (decorative). Never above the COMANDĂ button on mobile.
   - Mobile speed must stay ~85 (PageSpeed). If it drops, the poster replaces the video.
   - Build it only when the real clip arrives (spec for the photographer: docs/PHOTOS.md "Video").
+- Product photos (public/images/menu): one per product on the card and in the customize modal, sticker on the corner.
 - Marketing photos: mood only, never as product images. Rules in docs/PHOTOS.md.
 - Mobile-first (375px).
 

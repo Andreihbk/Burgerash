@@ -1,10 +1,10 @@
-# Marketing photos - placement guideline
+# Photos - placement guideline
 
 13 photos from the shoot (Nov 2026): burgers, fries, chips, red tiles, branded paper.
-They are **mood photos, not the menu**. Menu data, product cards and stickers do not change.
+They are **mood photos, not the menu**. Product cards use the product photos (see "Product photos" below).
 
 ## The rules
-1. Photos set the mood; stickers sell the product. Never use a photo as a product card image.
+1. Marketing photos set the mood. Product cards use the product photos below, not these.
 2. One photo idea per section. Carousel photos lazy-load, so only what is on screen is downloaded.
 3. No text on top of a photo. Text sits on sand next to it (contrast + Eatvetica stays readable).
 4. Photo frame = same style as the buttons: rounded-2xl, 2px charcoal border, hard charcoal offset shadow. No gradients, no filters.
@@ -26,6 +26,27 @@ They are **mood photos, not the menu**. Menu data, product cards and stickers do
 ## Files
 - Web versions are made from the originals with sharp: max 1600 px wide, JPG q82, metadata stripped. Sources: `docs/brand/PHOTO-2026-11-25-*.jpg`.
 - The current files are WhatsApp copies (853x1280). When the photographer's originals arrive, re-export with the same names: no code change.
+
+## Product photos (Dec 2026 shoot, Andrei's pick 2026-12-03)
+One photo per product, on the menu card and in the customize modal, with the product's sticker on the corner.
+Files: `public/images/menu/<slug>.jpg`, 4:3, max 1200 px, JPG q80. Made by `scripts/export-menu-photos.mjs`
+(crop centre per photo is set there). The originals are too big for git; they stay in the project files.
+
+| Product | Chosen file | Other shots |
+|---|---|---|
+| CLASIC | classic.jpg | - |
+| HOT BOY | hot boy.jpg | - |
+| DOUBLE | double.jpg | - |
+| CRISPY | crispy 1.jpg | crispy.jpg (vertical) |
+| HOT HONEY | hot honey 2.jpg | hot honey.jpg (vertical) |
+| CRISPY BACON | crispy bacon 2.jpg | vrispy bacon.jpg (placemat in front) |
+| Fries | cartofi.jpg | - |
+| Chips | chips.jpg | - |
+| Coca-Cola / Sprite / Fanta | Burgerash-40 / 41 / 42 | - |
+| Water | Burgerash-43 (red cap) | Burgerash-44 (green cap) |
+| Nuggets, Sauces | no photo yet: sticker only | - |
+
+The three chicken picks are the horizontal shots, so the cards match (same angle, tiles behind).
 
 ## Video (one loop on the site)
 Ask the photographer for (rules in docs/DESIGN.md, Usability):

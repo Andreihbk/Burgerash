@@ -25,7 +25,9 @@ Staff apps must keep working if Ebriza is slow or down.
 - Fonts: Eatvetica for display/headings (designer's written permission), Nunito for body and all digits,
   Roboto Mono for small accents. No other fonts. Eatvetica has no Romanian diacritics: keep stripDiacritics
   on display text and digits in Nunito (`<Display>`).
-- Product visuals are SVG stickers (BurgerStamp.tsx), not photos.
+- Product cards and the customize modal show the real product photo (public/images/menu, Dec 2026 shoot, set as
+  `image_url` in catalog.ts) with the product's SVG sticker (BurgerStamp.tsx) on its corner. Products without a photo
+  show the sticker alone. Stickers alone stay in the hero tiles and the 404 page.
 - Marketing photos (public/images/marketing, sources in docs/brand/PHOTO-*.jpg) are allowed in mood sections only
   (hero, photo strip, about, location, Instagram strip), never on product cards or as menu data. Rules: docs/PHOTOS.md.
 - Product names follow the stickers, in Romanian, everywhere (catalog, cards, cart, stickers):
