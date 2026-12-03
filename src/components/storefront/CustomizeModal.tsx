@@ -6,6 +6,7 @@ import { useCartStore } from "@/store/cartStore";
 import { useUiStore } from "@/store/uiStore";
 import { formatLei } from "@/lib/format";
 import { useIsSoldOut } from "@/lib/useSoldOut";
+import Image from "next/image";
 import { BurgerStamp } from "../BurgerStamp";
 import type { OrderItemModifier, Product } from "@/types/database";
 import { X, Check } from "lucide-react";
@@ -113,9 +114,18 @@ export default function CustomizeModal({ product }: { product: Product }) {
               </button>
             </div>
 
-            <div className="flex justify-center mb-4">
-              <BurgerStamp product={product} className="h-36 w-36 rotate-[-6deg]" />
-            </div>
+            {product.image_url ? (
+              <div className="relative mb-6 mr-3">
+                <div className="relative aspect-[4/3] overflow-hidden rounded-lg border-2 border-charcoal bg-wine/10">
+                  <Image src={product.image_url} alt={`${product.name}, fotografiat la Burgerash`} fill sizes="(min-width: 640px) 460px, 90vw" className="object-cover" />
+                </div>
+                <BurgerStamp product={product} className="absolute -right-3 -bottom-5 h-24 w-24 rotate-[-8deg] drop-shadow-[3px_3px_0px_rgba(51,36,32,0.35)]" />
+              </div>
+            ) : (
+              <div className="flex justify-center mb-4">
+                <BurgerStamp product={product} className="h-36 w-36 rotate-[-6deg]" />
+              </div>
+            )}
             {product.description && (
               <p className="font-nunito text-sm text-charcoal/80 text-center max-w-sm mx-auto mb-4">
                 {product.description}

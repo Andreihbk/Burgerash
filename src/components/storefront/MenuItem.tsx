@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { Plus } from "lucide-react";
 import { BurgerStamp } from "../BurgerStamp";
 import { useCartStore } from "@/store/cartStore";
@@ -13,7 +14,7 @@ import ProductActions from "./ProductActions";
 import { isCustomizable } from "./ids";
 
 // One product, rendered once (audit R3). Phones: compact tappable row (app-style list).
-// md+: the sticker card. The sticker, name and description are shared; only the small price/action
+// md+: the photo card (sticker on its corner). The photo, name and description are shared; only the small price/action
 // bits that differ between the two looks exist twice (md:hidden / hidden md:*).
 export default function MenuItem({ product }: { product: Product }) {
   const addItem = useCartStore((s) => s.addItem);
@@ -33,12 +34,33 @@ export default function MenuItem({ product }: { product: Product }) {
         aria-label={`Vezi ${product.name}, ${product.price} lei`}
       />
 
-      {/* Sticker instead of photo (product visuals are SVG stickers, see CLAUDE.md) */}
-      <div className="shrink-0 grid place-items-center w-[4.5rem] h-[4.5rem] md:w-full md:h-52 md:mb-4 rounded-lg bg-wine/10 border border-wine/20">
-        <BurgerStamp
-          product={product}
-          className="h-16 w-16 md:h-44 md:w-44 rotate-[-6deg] md:group-hover:rotate-0 md:transition-transform md:duration-300 md:drop-shadow-[4px_4px_0px_rgba(51,36,32,0.25)]"
-        />
+      {/* Product photo from the Dec 2026 shoot (public/images/menu), with the product's sticker stuck on its
+          corner on md+. Products without a photo (nuggets, sauces) keep the sticker alone. */}
+      <div className="relative shrink-0 w-[4.5rem] h-[4.5rem] md:w-full md:h-auto md:aspect-[4/3] md:mb-4">
+        {product.image_url ? (
+          <>
+            <div className="relative h-full w-full overflow-hidden rounded-lg border-2 border-charcoal bg-wine/10">
+              <Image
+                src={product.image_url}
+                alt={`${product.name}, fotografiat la Burgerash`}
+                fill
+                sizes="(min-width: 1280px) 22vw, (min-width: 768px) 45vw, 72px"
+                className="object-cover md:transition-transform md:duration-500 md:group-hover:scale-[1.04]"
+              />
+            </div>
+            <BurgerStamp
+              product={product}
+              className="hidden md:block absolute -right-3 -bottom-4 w-[30%] h-auto aspect-square rotate-[-8deg] group-hover:rotate-0 transition-transform duration-300 drop-shadow-[3px_3px_0px_rgba(51,36,32,0.35)]"
+            />
+          </>
+        ) : (
+          <div className="grid h-full w-full place-items-center rounded-lg bg-wine/10 border border-wine/20">
+            <BurgerStamp
+              product={product}
+              className="h-16 w-16 md:h-36 md:w-36 rotate-[-6deg] md:group-hover:rotate-0 md:transition-transform md:duration-300 md:drop-shadow-[4px_4px_0px_rgba(51,36,32,0.25)]"
+            />
+          </div>
+        )}
       </div>
 
       <div className="flex-1 min-w-0 md:flex-none">
