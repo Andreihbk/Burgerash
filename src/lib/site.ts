@@ -18,8 +18,8 @@ export const SITE_DESCRIPTION =
 export const SITE_TITLE = `${SITE_NAME} | Burgeri în Sector 6, București`;
 
 /**
- * Official profiles (Instagram, Facebook, Google Maps / Business Profile, Glovo...). Used as JSON-LD `sameAs`, which
- * helps Google tie them to this site. Add Facebook/Glovo/TikTok here when they exist.
+ * Official profiles (Instagram, Facebook, Google Maps / Business Profile, Bolt Food...). Used as JSON-LD `sameAs`, which
+ * helps Google tie them to this site. Add Facebook/Bolt Food/TikTok here when they exist.
  */
 export const INSTAGRAM_URL = "https://www.instagram.com/burgerash/";
 export const SOCIAL_LINKS: readonly string[] = [INSTAGRAM_URL];
@@ -49,10 +49,7 @@ export const GOOGLE_MAPS_URL = "https://maps.app.goo.gl/oqvQu7YiSKh3umCD6";
  * Delivery-app store pages. Secondary to our own ordering (no commission for us, cheaper for the customer).
  * null = not live yet: the button shows "în curând" and links nowhere. Paste the real store URL to switch it on.
  */
-export const PARTNER_APPS: readonly { name: "Glovo" | "Wolt"; url: string | null }[] = [
-  { name: "Glovo", url: null },
-  { name: "Wolt", url: null },
-];
+export const PARTNER_APPS: readonly { name: "Bolt Food"; url: string | null }[] = [{ name: "Bolt Food", url: null }];
 
 /** "Put Burgerash on your phone" page (install as an app, iPhone + Android steps). */
 export const APP_INSTALL_PATH = "/aplicatie";

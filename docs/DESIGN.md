@@ -59,7 +59,7 @@ Agreed with Andrei on 2026-11-26. Not built yet; pick from here. Rules above sti
 - Apple Pay / Google Pay through Netopia, once the Netopia account is active.
 - House rules (short, in our tone).
 - Sticker loyalty card (collect the 6 burger stickers).
-- UTM tags go on links that point TO our site (Instagram bio, Google profile, Glovo/Wolt profile text), not on our outgoing links:
+- UTM tags go on links that point TO our site (Instagram bio, Google profile, Bolt Food profile text), not on our outgoing links:
   e.g. `https://www.burgerash.ro/?utm_source=instagram&utm_medium=bio`. Andrei pastes them where those profiles allow a link.
 - Sticky "Comandă" button on phones: skipped for now because the bottom tab bar + cart bar already do this job; revisit at launch if people miss it.
 

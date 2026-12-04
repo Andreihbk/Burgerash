@@ -31,7 +31,7 @@ const FAQ: { q: string; a: string }[] = [
   },
   { q: "Cum plătesc?", a: live ? "Online, cu cardul, când trimiți comanda." : "Plata online cu cardul vine odată cu comenzile online." },
   {
-    q: "Vă găsesc și pe Glovo sau Wolt?",
+    q: "Vă găsesc și pe Bolt Food?",
     a: live ? "Da. Direct de aici însă comanda ajunge la noi fără intermediari." : "În curând. Până atunci, te așteptăm la geam.",
   },
 ];
