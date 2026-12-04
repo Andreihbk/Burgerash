@@ -47,6 +47,12 @@ Files: `public/images/menu/<slug>.jpg`, 4:3, max 1200 px, JPG q80. Made by `scri
 | Nuggets, Sauces | no photo yet: sticker only | - |
 
 The three chicken picks are the horizontal shots, so the cards match (same angle, tiles behind).
+The other shots are used too: `*-2.jpg` on desktop hover (src/lib/menuPhotos.ts); drinks also get tall 3:4 crops
+(`*-tall.jpg`) for the fridge shelf.
+
+Cut-outs (`public/images/cutout/*.webp`, transparent): DOUBLE in the hero, CLASIC in "Ce e în CLASIC". Made with
+the open-source @imgly/background-removal-node (run locally, not a project dependency), then trimmed and saved as WebP.
+The share image (src/app/opengraph-image.tsx) uses `menu/double.jpg`.
 
 ## Video (one loop on the site)
 Ask the photographer for (rules in docs/DESIGN.md, Usability):

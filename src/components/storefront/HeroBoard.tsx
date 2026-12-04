@@ -1,5 +1,5 @@
 import Image from "next/image";
-import heroPhoto from "../../../public/images/marketing/hero-tray-fries.jpg";
+import heroBurger from "../../../public/images/cutout/double.webp";
 import { Display } from "@/components/Display";
 import { isOrderingEnabled } from "@/lib/ordering";
 import Ticker from "./Ticker";
@@ -47,17 +47,20 @@ export default function HeroBoard() {
           <HeroStatusLine />
         </div>
 
-        {/* Photo + stickers: right column on md+, under the COMANDĂ block on mobile (ordering stays above the fold). */}
-        <div className="relative w-full max-w-md md:max-w-[30rem] mx-auto mb-14 md:mb-10">
-          <div className="relative aspect-square md:aspect-[4/5] overflow-hidden rounded-2xl border-2 border-charcoal shadow-[6px_6px_0px_0px_var(--color-charcoal)]">
+        {/* "Burgerul vedetă": DOUBLE cut out from the Dec 2026 shoot, floating out of a wine tile panel (the shop's red
+            faianță, drawn with sand grout lines). Right column on md+, under the COMANDĂ block on mobile. */}
+        <div className="relative w-full max-w-md md:max-w-[30rem] mx-auto mt-6 md:mt-0 mb-14 md:mb-10">
+          <div
+            aria-hidden
+            className="aspect-square md:aspect-[4/5] rounded-2xl border-2 border-charcoal bg-wine shadow-[6px_6px_0px_0px_var(--color-charcoal)] bg-[linear-gradient(to_right,rgba(245,230,204,0.14)_2px,transparent_2px),linear-gradient(to_bottom,rgba(245,230,204,0.14)_2px,transparent_2px)] bg-[size:25%_20%]"
+          />
+          <div className="absolute inset-x-[-4%] top-[10%] md:top-[16%]">
             <Image
-              src={heroPhoto}
-              alt="Burger cu cartofi prăjiți pe tavă, în fața faianței roșii burgerash"
-              fill
+              src={heroBurger}
+              alt="DOUBLE: două chiftele de vită, cheddar și Gouda topite, sos burgerash"
               priority
-              placeholder="blur"
-              sizes="(min-width: 1152px) 480px, (min-width: 768px) 45vw, 100vw"
-              className="object-cover object-[50%_60%]"
+              sizes="(min-width: 1152px) 540px, (min-width: 768px) 50vw, 110vw"
+              className="animate-hero-float w-full h-auto drop-shadow-[10px_14px_0px_rgba(51,36,32,0.35)]"
             />
           </div>
           <div className="absolute -left-3 -bottom-14 md:-left-8 md:-bottom-12">

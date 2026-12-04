@@ -4,6 +4,7 @@ import CategoryBar from "@/components/storefront/CategoryBar";
 import OrderingBanner from "@/components/storefront/OrderingBanner";
 import TodayStatus from "@/components/storefront/TodayStatus";
 import MenuSections from "@/components/storefront/MenuSections";
+import InsideBurger from "@/components/storefront/InsideBurger";
 import LocationSection from "@/components/storefront/LocationSection";
 import AboutSection from "@/components/storefront/AboutSection";
 import FaqSection from "@/components/storefront/FaqSection";
@@ -48,6 +49,7 @@ export default function Home() {
           </div>
 
           <MenuSections />
+          <InsideBurger />
           <LocationSection />
           <FaqSection />
           <AboutSection />

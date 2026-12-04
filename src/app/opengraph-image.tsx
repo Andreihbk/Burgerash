@@ -2,12 +2,13 @@ import { readFile } from "node:fs/promises";
 import { join } from "node:path";
 import { ImageResponse } from "next/og";
 import { SITE_NAME } from "@/lib/site";
+import { scheduleLines } from "@/lib/hours";
 
 export const alt = `${SITE_NAME}: burgeri făcuți pe loc în Sector 6, București`;
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
-// Share image (Facebook/WhatsApp/Google): top-view mood photo on the left (docs/PHOTOS.md "share image"),
+// Share image (Facebook/WhatsApp/Google): DOUBLE from the Dec 2026 product shoot on the left (docs/PHOTOS.md),
 // full logo (icon + wordmark + tagline, see BrandLogo.tsx) in wine on sand on the right. Brand tokens only.
 const WINE = "#790D20";
 const SAND = "#F5E6CC";
@@ -36,7 +37,7 @@ async function loadNunito(): Promise<OgFont[]> {
 // Read at build time; the image is generated statically.
 async function loadPhoto(): Promise<string | null> {
   try {
-    const file = await readFile(join(process.cwd(), "public/images/marketing/carousel-topview-three.jpg"));
+    const file = await readFile(join(process.cwd(), "public/images/menu/double.jpg"));
     return `data:image/jpeg;base64,${file.toString("base64")}`;
   } catch {
     return null;
@@ -61,7 +62,7 @@ export default async function Image() {
       >
         {photo && (
           // eslint-disable-next-line jsx-a11y/alt-text -- satori image, not page markup
-          <img src={photo} width={480} height={630} style={{ width: 480, height: 630, objectFit: "cover" }} />
+          <img src={photo} width={560} height={630} style={{ width: 560, height: 630, objectFit: "cover" }} />
         )}
         <div
           style={{
@@ -78,11 +79,25 @@ export default async function Image() {
           <rect x="3" y="27" width="38" height="5" rx="2" />
           <path d="M3 37 H41 V40 A6 6 0 0 1 35 46 H9 A6 6 0 0 1 3 40 Z" />
         </svg>
-        <div style={{ display: "flex", fontSize: photo ? 140 : 190, fontWeight: 900, lineHeight: 1, marginTop: 8 }}>burgerash</div>
+        <div style={{ display: "flex", fontSize: photo ? 120 : 190, fontWeight: 900, lineHeight: 1, marginTop: 8 }}>burgerash</div>
         <div style={{ display: "flex", fontSize: 30, fontWeight: 700, letterSpacing: 10, marginTop: 14 }}>
           HANDCRAFTED BURGERS
         </div>
-        <div style={{ display: "flex", fontSize: 28, fontWeight: 700, marginTop: 40 }}>Sector 6, București</div>
+        <div
+          style={{
+            display: "flex",
+            fontSize: 30,
+            fontWeight: 900,
+            marginTop: 40,
+            padding: "10px 26px",
+            borderRadius: 999,
+            background: WINE,
+            color: SAND,
+          }}
+        >
+          {`Deschis ${scheduleLines().map((l) => `${l.label.toLowerCase()} ${l.hours.replace(/ /g, "")}`).join(" · ")}`}
+        </div>
+        <div style={{ display: "flex", fontSize: 28, fontWeight: 700, marginTop: 22 }}>Sector 6, București</div>
         <div style={{ display: "flex", fontSize: 28, fontWeight: 700, letterSpacing: 2, marginTop: 8 }}>burgerash.ro</div>
         </div>
       </div>

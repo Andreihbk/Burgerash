@@ -47,7 +47,6 @@ No generic marketing lines.
 Agreed with Andrei on 2026-11-26. Not built yet; pick from here. Rules above still apply (no fake data, no "smash", reduced motion, nothing that slows ordering).
 
 ### Visual (need an asset or real data first)
-- "Burgerul vedetă": a floating cut-out burger in the hero. Needs a cut-out photo (transparent PNG) from the shoot.
 - Review strip: only with real Google reviews (quoted with name + link). Never invent reviews.
 - Call button next to "Du-mă acolo": as soon as the shop has a phone number (CONTACT.phone in src/lib/hours.ts).
 - Menu cards dropping in on scroll: left out on purpose, the menu must stay instantly tappable. Revisit only if it never delays ordering.
@@ -69,7 +68,6 @@ Agreed with Andrei on 2026-11-26. Not built yet; pick from here. Rules above sti
 - "Burgerul săptămânii" banner, switched on/off from /admin (owner picks the product).
 - Sticker peel on menu cards (desktop hover): the sticker corner lifts a little.
 - Combo (burger + fries + drink) at a combo price: needs the owner's prices first.
-- Share image (Facebook/WhatsApp) from the new shoot (S7).
 
 ### Done (2026-11)
 - Short FAQ, Despre noi, Instagram strip, branded 404.
@@ -77,3 +75,10 @@ Agreed with Andrei on 2026-11-26. Not built yet; pick from here. Rules above sti
 - Page progress bar, numbered section labels, "Du-mă acolo" directions button, photo hover zoom (desktop).
 - Map in brand colours (static poster, no zoom/drag, "LIVRARE 1 KM" tag), parallax on the Despre noi photo (desktop),
   sticker flies to the cart on "Adaugă" (off with reduced motion).
+
+### Done (2026-12, from the inspiration sites)
+- "Burgerul vedetă": DOUBLE cut out (public/images/cutout) floating over a wine tile panel in the hero (float off with reduced motion).
+- "Ce e în CLASIC": cut-out CLASIC with labels taken from its menu description (InsideBurger.tsx). No invented ingredients.
+- Second photo on desktop hover for products with two shots (src/lib/menuPhotos.ts).
+- Drinks as one fridge shelf (DrinkShelf.tsx): 4 columns on desktop, one swipeable row on phones.
+- Share image from the new shoot: DOUBLE photo + logo + today's hours from src/lib/hours.ts.

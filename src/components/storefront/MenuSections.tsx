@@ -1,5 +1,6 @@
 import { MENU_SECTIONS } from "@/lib/catalog";
 import MenuItem from "./MenuItem";
+import DrinkShelf from "./DrinkShelf";
 import { sectionDomId } from "./ids";
 import { Display } from "@/components/Display";
 
@@ -19,7 +20,11 @@ export default function MenuSections() {
           </div>
 
           {/* Each product is rendered once: a row on phones, a sticker card from md up (see MenuItem).
-              Sections of 4 (sides, drinks) get 4 columns on desktop, so no product sits alone on the last row. */}
+              Drinks are one fridge shelf (DrinkShelf).
+              Sections of 4 (sides) get 4 columns on desktop, so no product sits alone on the last row. */}
+          {category.id === "cat-drinks" ? (
+            <DrinkShelf products={products} />
+          ) : (
           <ul
             className={`space-y-3 md:space-y-0 md:grid md:grid-cols-2 md:gap-6 ${
               products.length % 4 === 0 ? "lg:grid-cols-4 lg:gap-5" : "lg:grid-cols-3"
@@ -29,6 +34,7 @@ export default function MenuSections() {
               <MenuItem key={product.id} product={product} />
             ))}
           </ul>
+          )}
         </section>
       ))}
     </div>
