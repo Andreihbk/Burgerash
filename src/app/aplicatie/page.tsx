@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import LegalPage from "@/components/legal/LegalPage";
 import InstallGuide from "@/components/InstallGuide";
+import StoreButtons from "@/components/StoreButtons";
 import { APP_INSTALL_PATH } from "@/lib/site";
 
 export const metadata: Metadata = {
@@ -17,6 +18,7 @@ export default function AplicatiePage() {
         meniul direct, pe tot ecranul. Nu trebuie App Store sau Google Play și nu ocupă loc. Durează 10 secunde.
       </p>
       <InstallGuide />
+      <StoreButtons />
     </LegalPage>
   );
 }

@@ -1,5 +1,5 @@
 import type { NextConfig } from "next";
-import { PRIVATE_PATHS } from "./src/lib/site";
+import { APP_INSTALL_PATH, APP_SHORT_PATH, PRIVATE_PATHS } from "./src/lib/site";
 
 // Staff pages are client components (no metadata export), so noindex is sent as a header from one place.
 const staffPaths = PRIVATE_PATHS.filter((p) => !p.startsWith("/api"));
@@ -52,6 +52,10 @@ const nextConfig: NextConfig = {
   images: { formats: ["image/avif", "image/webp"] },
   // Always define the flag so it is inlined at build time; with "false" the temporary map radius slider is dead-code-eliminated.
   env: { NEXT_PUBLIC_MAP_TUNING: process.env.NEXT_PUBLIC_MAP_TUNING === "true" ? "true" : "false" },
+  // QR stickers point to burgerash.ro/app. Temporary (307) so it can change target later; query strings are kept.
+  async redirects() {
+    return [{ source: APP_SHORT_PATH, destination: APP_INSTALL_PATH, permanent: false }];
+  },
   async headers() {
     return [
       { source: "/:path*", headers: SECURITY_HEADERS },

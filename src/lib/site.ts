@@ -53,3 +53,18 @@ export const PARTNER_APPS: readonly { name: "Bolt Food"; url: string | null }[] 
 
 /** "Put Burgerash on your phone" page (install as an app, iPhone + Android steps). */
 export const APP_INSTALL_PATH = "/aplicatie";
+
+/**
+ * Short link printed on the QR stickers (burgerash.ro/app). It redirects to APP_INSTALL_PATH (next.config.ts).
+ * Never remove it: the stickers are already printed. Temporary redirect, so it can point to a store page later.
+ */
+export const APP_SHORT_PATH = "/app";
+
+/**
+ * Native app store pages. null = not live yet: the button shows "în curând" and links nowhere.
+ * Paste the real store URL to switch it on.
+ */
+export const APP_STORES: readonly { name: "App Store" | "Google Play"; url: string | null }[] = [
+  { name: "App Store", url: null },
+  { name: "Google Play", url: null },
+];
