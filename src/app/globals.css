@@ -118,8 +118,18 @@ body {
   animation: toast-in 0.2s ease-out;
 }
 
+/* Hero cut-out burger: a slow float (HeroBoard). */
+@keyframes hero-float {
+  0%, 100% { transform: translateY(0) rotate(-3deg); }
+  50% { transform: translateY(-10px) rotate(-1.5deg); }
+}
+.animate-hero-float {
+  animation: hero-float 6s ease-in-out infinite;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .animate-badge-pop,
+  .animate-hero-float,
   .animate-toast-in {
     animation: none;
   }

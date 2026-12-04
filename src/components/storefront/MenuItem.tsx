@@ -12,6 +12,7 @@ import { flyToCart } from "./flyToCart";
 import { isOrderingEnabled, ORDERING_SOON } from "@/lib/ordering";
 import ProductActions from "./ProductActions";
 import { isCustomizable } from "./ids";
+import { HOVER_PHOTOS } from "@/lib/menuPhotos";
 
 // One product, rendered once (audit R3). Phones: compact tappable row (app-style list).
 // md+: the photo card (sticker on its corner). The photo, name and description are shared; only the small price/action
@@ -21,6 +22,7 @@ export default function MenuItem({ product }: { product: Product }) {
   const notifyAdded = useUiStore((s) => s.notifyAdded);
   const openCustomize = useUiStore((s) => s.openCustomize);
   const soldOut = useIsSoldOut(product.id);
+  const hoverPhoto = HOVER_PHOTOS[product.id];
 
   return (
     <li
@@ -47,6 +49,16 @@ export default function MenuItem({ product }: { product: Product }) {
                 sizes="(min-width: 1280px) 22vw, (min-width: 768px) 45vw, 72px"
                 className="object-cover md:transition-transform md:duration-500 md:group-hover:scale-[1.04]"
               />
+              {hoverPhoto && (
+                <Image
+                  src={hoverPhoto}
+                  alt=""
+                  aria-hidden
+                  fill
+                  sizes="(min-width: 1280px) 22vw, 45vw"
+                  className="hidden md:block object-cover opacity-0 transition-opacity duration-300 group-hover:opacity-100 motion-reduce:transition-none"
+                />
+              )}
             </div>
             <BurgerStamp
               product={product}
