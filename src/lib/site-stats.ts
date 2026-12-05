@@ -20,6 +20,8 @@ export function allowedStatsEmails(): string[] {
 
 /** True only for a signed-in Supabase user whose email is on the list. proxy.ts already requires a session. */
 export async function isStatsOwner(): Promise<boolean> {
+  // Temporary: STATS_PUBLIC=true lets anyone with the link see it (see proxy.ts). Off by default.
+  if (process.env.STATS_PUBLIC === "true") return true;
   const allowed = allowedStatsEmails();
   if (!isSupabaseConfigured || allowed.length === 0) return false;
   const store = await cookies();

@@ -14,6 +14,14 @@ export async function proxy(request: NextRequest) {
     return NextResponse.redirect(url);
   };
 
+  // Temporary switch: STATS_PUBLIC=true opens /admin/stats without a login (website stats only, no sales).
+  // Remove the env var in Vercel (and redeploy) to lock it again.
+  if (process.env.STATS_PUBLIC === "true" && /^\/admin\/stats\/?$/.test(request.nextUrl.pathname)) {
+    const open = NextResponse.next({ request });
+    open.headers.set("Cache-Control", "no-store");
+    return open;
+  }
+
   if (!isSupabaseConfigured) return toLogin();
 
   let response = NextResponse.next({ request });
