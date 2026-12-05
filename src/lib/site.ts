@@ -19,10 +19,12 @@ export const SITE_TITLE = `${SITE_NAME} | Burgeri în Sector 6, București`;
 
 /**
  * Official profiles (Instagram, Facebook, Google Maps / Business Profile, Bolt Food...). Used as JSON-LD `sameAs`, which
- * helps Google tie them to this site. Add Facebook/Bolt Food/TikTok here when they exist.
+ * helps Google tie them to this site. Add Facebook/TikTok here when they exist.
  */
 export const INSTAGRAM_URL = "https://www.instagram.com/burgerash/";
-export const SOCIAL_LINKS: readonly string[] = [INSTAGRAM_URL];
+/** Bolt Food store page (live since 2026-12-05). */
+export const BOLT_FOOD_URL = "https://food.bolt.eu/ro-ro/325-bucharest/p/5393115-burgerash/";
+export const SOCIAL_LINKS: readonly string[] = [INSTAGRAM_URL, BOLT_FOOD_URL];
 
 /** Staff/internal routes: never indexed. */
 export const PRIVATE_PATHS = ["/kitchen", "/dispatch", "/rider", "/admin", "/staff/", "/comanda/", "/api/"];
@@ -49,7 +51,7 @@ export const GOOGLE_MAPS_URL = "https://maps.app.goo.gl/oqvQu7YiSKh3umCD6";
  * Delivery-app store pages. Secondary to our own ordering (no commission for us, cheaper for the customer).
  * null = not live yet: the button shows "în curând" and links nowhere. Paste the real store URL to switch it on.
  */
-export const PARTNER_APPS: readonly { name: "Bolt Food"; url: string | null }[] = [{ name: "Bolt Food", url: null }];
+export const PARTNER_APPS: readonly { name: "Bolt Food"; url: string | null }[] = [{ name: "Bolt Food", url: BOLT_FOOD_URL }];
 
 /** "Put Burgerash on your phone" page (install as an app, iPhone + Android steps). */
 export const APP_INSTALL_PATH = "/aplicatie";
