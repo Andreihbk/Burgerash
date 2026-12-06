@@ -21,9 +21,13 @@ function shouldShow(): boolean {
   }
 }
 
-/** Thin strip under the header, phones only: points to /aplicatie. Closing it hides it for good on that phone. */
+/**
+ * Thin strip under the header, phones only: points to /aplicatie. Closing it hides it for good on that phone.
+ * Rendered in the server HTML (server snapshot = true) so it does not push the hero down after hydration (CLS);
+ * the installed app hides it with CSS before any JS runs, and a closed banner is removed on the client.
+ */
 export default function InstallAppBanner() {
-  const eligible = useSyncExternalStore(noopSubscribe, shouldShow, () => false);
+  const eligible = useSyncExternalStore(noopSubscribe, shouldShow, () => true);
   const [closed, setClosed] = useState(false);
   if (!eligible || closed) return null;
 
@@ -37,7 +41,7 @@ export default function InstallAppBanner() {
   };
 
   return (
-    <div className="md:hidden flex items-center bg-charcoal text-sand font-nunito text-sm font-bold">
+    <div className="md:hidden [@media(display-mode:standalone)]:hidden flex items-center bg-charcoal text-sand font-nunito text-sm font-bold">
       <Link href={APP_INSTALL_PATH} className="flex-1 min-h-11 flex items-center px-4 underline-offset-2 hover:underline">
         Pune Burgerash pe telefon, ca aplicație →
       </Link>
